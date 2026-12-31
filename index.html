@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>এম্পায়ার গ্রুপ</title>
-<meta name="claude:search" content="Bengali landing page for Empire Group, led by Empire Security Service Limited. It lists the security company and planned ventures in three stages. Deep blue and brass design.">
-<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+Bengali:wght@700&family=Hind+Siliguri:wght@400;600&display=swap" rel="stylesheet">
+<meta name="claude:search" content="Bengali landing page for Empire Group, led by Empire Security Service Limited. It lists the security company and planned ventures in four stages. Deep blue and brass design.">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@800&family=Noto+Serif+Bengali:wght@700&family=Hind+Siliguri:wght@400;600&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#f3f5f8;--ink:#14213d;--soft:#4c5872;--line:#c5ccd9;--brass:#8a6212;--hero:#14213d;--onhero:#f3f5f8;--gold:#d9ae55;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
 @media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0e1626;--ink:#e8ecf4;--soft:#a9b4ca;--line:#2c3a57;--brass:#d9ae55;--hero:#182645;color-scheme:dark}}
@@ -66,20 +66,107 @@ nav.wrap{flex-direction:column;gap:.6rem;padding-top:2rem;padding-bottom:.6rem}
 h1{font-size:2rem}
 section{padding-top:2.5rem}
 }
+/* card view */
+:root{--card:#fff}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--card:#16223b}}
+:root[data-theme="dark"]{--card:#16223b}
+.cards{gap:1.25rem}
+.cards div,ul li{background:var(--card);border:1px solid var(--line);border-top:5px solid var(--accent,var(--brass));border-radius:16px;padding:1.4rem;box-shadow:0 8px 24px rgba(20,33,61,.08);overflow-wrap:anywhere;transition:transform .2s,box-shadow .2s}
+.cards div:hover,ul li:hover{transform:translateY(-4px);box-shadow:0 16px 34px rgba(20,33,61,.18)}
+ul{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,17rem),1fr));gap:1.25rem;border:0}
+ul li{display:flex;flex-direction:column;gap:.6rem}
+ul li b{line-height:1.5}
+#s1{--accent:#0f766e}
+#s2{--accent:#1d4ed8}
+#s3{--accent:#9d174d}
+li a{color:inherit;font-weight:600}
+.media-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,15rem),1fr));gap:1.25rem;text-align:left}
+.media-grid article{background:#fff;color:#14213d;border-radius:18px;overflow:hidden;box-shadow:0 12px 28px rgba(0,0,0,.25);transition:transform .2s}
+.media-grid article:hover{transform:translateY(-6px)}
+.media-grid i{display:flex;align-items:center;justify-content:center;height:7rem;font-style:normal;font-size:3.2rem;background:linear-gradient(135deg,var(--a),var(--b))}
+.media-grid h3{font:700 1.3rem/1.5 'Noto Serif Bengali',serif;padding:1rem 1.2rem 0}
+.media-grid p{color:#4c5872;padding:.4rem 1.2rem 1.3rem}
+@media(max-width:600px){.links{flex-wrap:wrap}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+/* roadmap, compact cards */
+.road{display:grid;grid-template-columns:repeat(4,1fr);gap:.75rem;padding-top:2rem}
+.road a{color:#fff;text-decoration:none;text-align:center;border-radius:14px;padding:.8rem .4rem;font-weight:600;line-height:1.5}
+.road small{display:block;font-weight:400}
+main{counter-reset:co}
+ul{grid-template-columns:repeat(auto-fit,minmax(min(100%,13.5rem),1fr));gap:1rem}
+ul li{counter-increment:co;gap:.4rem;padding:1.1rem;font-size:1rem;line-height:1.6}
+ul li b{font-size:1.1rem}
+ul li b::before{content:counter(co) ". ";color:#ffe29a}
+li::before{font-size:2rem;line-height:1.2}
+#s1 li:nth-child(1)::before{content:"🛡️"}
+#s1 li:nth-child(2)::before{content:"🏢"}
+#s1 li:nth-child(3)::before{content:"📹"}
+#s1 li:nth-child(4)::before{content:"👷"}
+#s2 li:nth-child(1)::before{content:"👔"}
+#s2 li:nth-child(2)::before{content:"🌾"}
+#s2 li:nth-child(3)::before{content:"🚚"}
+#s2 li:nth-child(4)::before{content:"🛒"}
+#s4 li:nth-child(1)::before{content:"🏗️"}
+#s4 li:nth-child(2)::before{content:"🏥"}
+#s4 li:nth-child(3)::before{content:"🎓"}
+#s4 li:nth-child(4)::before{content:"🌍"}
+.chips{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:.4rem}
+.chips em{font-style:normal;font-weight:600;color:#fff;padding:.35rem .9rem;border-radius:99px;background:var(--a)}
+@media(max-width:600px){.road{grid-template-columns:1fr}}
+/* all companies share one card style */
+#s1{--from:#06283d}
+#s2{--from:#0b1f52}
+#s3{--from:#3d0a22}
+#s4{--from:#1e0b45;--accent:#6d28d9}
+ul{display:flex;flex-wrap:wrap;justify-content:center}
+ul li{width:calc(50% - .5rem);align-items:center;text-align:center;border:0;color:#fff;padding:1.6rem 1.2rem;background:linear-gradient(150deg,var(--from),var(--accent))}
+ul li b{font-size:1.35rem}
+ul li span{color:#eef3ff}
+.chips{justify-content:center}
+.chips em{background:rgba(255,255,255,.18);font-size:.95rem}
+#s3 li:nth-child(1)::before{content:"🎬"}
+#s3 li:nth-child(2)::before{content:"🎭"}
+#s3 li:nth-child(3)::before{content:"▶️"}
+#s3 li:nth-child(4)::before{content:"📚"}
+@media(max-width:600px){ul li{width:100%}}
+/* animated hero */
+header{position:relative;overflow:hidden;isolation:isolate}
+header::before{content:"";position:absolute;inset:-30%;z-index:-1;background:radial-gradient(circle at 35% 45%,rgba(29,111,216,.45),transparent 35%),radial-gradient(circle at 68% 60%,rgba(217,174,85,.28),transparent 32%);animation:glow 12s ease-in-out infinite alternate}
+.mark{font-family:Cinzel,serif;white-space:nowrap}
+.wing{animation:float 5s ease-in-out infinite;filter:drop-shadow(0 0 18px rgba(217,174,85,.55))}
+.brand{font:800 clamp(2.4rem,9vw,5.6rem)/1.15 Cinzel,serif;letter-spacing:.04em}
+.brand span{display:inline-block;margin:0 .18em;background:linear-gradient(100deg,#c99a3c 20%,#ffe9a8 40%,#fff 50%,#ffe9a8 60%,#c99a3c 80%);background-size:250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:rise 1s ease-out both,shine 5s linear infinite}
+.brand span+span{animation-delay:.35s,.35s}
+.brand::after{content:"";display:block;height:3px;width:min(22rem,70%);margin:.5rem auto 1.25rem;background:linear-gradient(90deg,transparent,var(--gold),transparent);animation:grow 1.4s .7s ease-out both}
+.hero h1{font-size:clamp(1.5rem,3.5vw,2.3rem);max-width:28ch}
+.btn{border-radius:99px;box-shadow:0 0 24px rgba(217,174,85,.5)}
+@keyframes rise{from{opacity:0;transform:translateY(40px) scale(.92)}}
+@keyframes shine{from{background-position:100% 0}to{background-position:-150% 0}}
+@keyframes float{50%{transform:translateY(-10px)}}
+@keyframes grow{from{transform:scaleX(0)}}
+@keyframes glow{to{transform:translate(8%,-5%) scale(1.15)}}
+@media(prefers-reduced-motion:reduce){header::before,.wing,.brand span,.brand::after{animation:none!important}}
 </style>
 </head>
 <body>
 <header>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="logo" viewBox="0 0 240 100"><g fill="currentColor"><path d="M96 46C70 44 40 32 8 8c14 30 46 48 88 50z"/><path d="M96 62C74 62 50 54 28 40c12 22 36 34 68 34z"/><path d="M96 78c-16 0-32-5-46-14 8 17 25 26 46 26z"/><path d="M144 46c26-2 56-14 88-38-14 30-46 48-88 50z"/><path d="M144 62c22 0 46-8 68-22-12 22-36 34-68 34z"/><path d="M144 78c16 0 32-5 46-14-8 17-25 26-46 26z"/></g><path d="M120 24l20 12v36l-20 22-20-22V36z" fill="none" stroke="currentColor" stroke-width="5"/><path d="M130 46h-18v28h18M112 60h14" fill="none" stroke="currentColor" stroke-width="6"/></symbol></svg>
-<nav class="wrap"><span class="mark"><svg viewBox="0 0 240 100" aria-hidden="true"><use href="#logo"/></svg>এম্পায়ার গ্রুপ</span><span class="links"><a href="#about">পরিচিতি</a><a href="#s1">আমাদের ব্যবসা</a><a href="#contact">যোগাযোগ</a></span></nav>
+<nav class="wrap"><a class="mark" href="#"><svg viewBox="0 0 240 100" aria-hidden="true"><use href="#logo"/></svg>Empire Group</a><span class="links"><a href="#about">পরিচিতি</a><a href="#s1">আমাদের ব্যবসা</a><a href="#contact">যোগাযোগ</a></span></nav>
 <div class="wrap hero">
 <svg class="wing" viewBox="0 0 240 100" role="img" aria-label="এম্পায়ার গ্রুপ লোগো"><use href="#logo"/></svg>
+<div class="brand" lang="en"><span>EMPIRE</span> <span>GROUP</span></div>
 <h1>নিরাপত্তার ভিত থেকে গড়ে উঠছে একটি গ্রুপ</h1>
 <p>এম্পায়ার সিকিউরিটি সার্ভিস লিমিটেডকে ভিত্তি করে ধাপে ধাপে সেবা, বাণিজ্য ও বিনিয়োগে এগিয়ে যাওয়ার পরিকল্পনা।</p>
 <a class="btn" href="#s1">পরিকল্পনা দেখুন</a>
 </div>
 </header>
 <main class="wrap">
+<nav class="road" aria-label="চার ধাপের রোডম্যাপ">
+<a href="#s1" style="background:#0f766e">ধাপ 1: ভিত্তি<small>4টি প্রতিষ্ঠান</small></a>
+<a href="#s2" style="background:#1d4ed8">ধাপ 2: সম্প্রসারণ<small>4টি প্রতিষ্ঠান</small></a>
+<a href="#s3" style="background:#9d174d">ধাপ 3: মাল্টিমিডিয়া<small>4টি বিভাগ</small></a>
+<a href="#s4" style="background:#6d28d9">ধাপ 4: বড় বিনিয়োগ<small>4টি প্রতিষ্ঠান</small></a>
+</nav>
 <section id="about">
 <h2>আমাদের পরিচিতি</h2>
 <div class="cards">
@@ -92,30 +179,40 @@ section{padding-top:2.5rem}
 <h2>প্রথম ধাপ: ভিত্তি</h2>
 <p>বর্তমান সিকিউরিটি ব্যবসা ও তার সাথে সরাসরি যুক্ত সেবা।</p>
 <ul>
-<li><b>এম্পায়ার সিকিউরিটি সার্ভিস লিমিটেড<small class="now">চলমান প্রতিষ্ঠান</small></b><span>অফিস, কারখানা, আবাসিক ভবন ও অনুষ্ঠানের জন্য নিরাপত্তা সেবা।</span></li>
-<li><b>এম্পায়ার ফ্যাসিলিটি ম্যানেজমেন্ট</b><span>পরিচ্ছন্নতা, অফিস সহায়ক কর্মী ও ভবন রক্ষণাবেক্ষণ।</span></li>
-<li><b>এম্পায়ার টেক সিকিউরিটি</b><span>সিসিটিভি, অ্যাক্সেস কন্ট্রোল ও ফায়ার অ্যালার্ম।</span></li>
-<li><b>এম্পায়ার ম্যানপাওয়ার ও ট্রেনিং</b><span>গার্ড, ড্রাইভার ও টেকনিশিয়ান প্রশিক্ষণ এবং সরবরাহ।</span></li>
+<li><b>এম্পায়ার সিকিউরিটি সার্ভিস লিমিটেড<small class="now">চলমান প্রতিষ্ঠান</small></b><span>অফিস, কারখানা, আবাসিক ভবন ও অনুষ্ঠানের জন্য নিরাপত্তা সেবা।</span><span class="chips"><em>অফিস</em><em>কারখানা</em><em>আবাসিক ভবন</em><em>অনুষ্ঠান</em></span></li>
+<li><b>এম্পায়ার ফ্যাসিলিটি ম্যানেজমেন্ট</b><span>পরিচ্ছন্নতা, অফিস সহায়ক কর্মী ও ভবন রক্ষণাবেক্ষণ।</span><span class="chips"><em>পরিচ্ছন্নতা</em><em>সহায়ক কর্মী</em><em>রক্ষণাবেক্ষণ</em></span></li>
+<li><b>এম্পায়ার টেক সিকিউরিটি</b><span>সিসিটিভি, অ্যাক্সেস কন্ট্রোল ও ফায়ার অ্যালার্ম।</span><span class="chips"><em>সিসিটিভি</em><em>অ্যাক্সেস কন্ট্রোল</em><em>ফায়ার অ্যালার্ম</em></span></li>
+<li><b>এম্পায়ার ম্যানপাওয়ার ও ট্রেনিং</b><span>গার্ড, ড্রাইভার ও টেকনিশিয়ান প্রশিক্ষণ এবং সরবরাহ।</span><span class="chips"><em>গার্ড</em><em>ড্রাইভার</em><em>টেকনিশিয়ান</em></span></li>
 </ul>
 </section>
-<section>
+<section id="s2">
 <h2>দ্বিতীয় ধাপ: সম্প্রসারণ</h2>
 <p>পরিকল্পিত ভোক্তা ও সেবা ব্যবসা।</p>
 <ul>
-<li><b>এম্পায়ার ফ্যাশন</b><span>নিজস্ব ব্র্যান্ডের পোশাক ও ইউনিফর্ম।</span></li>
-<li><b>এম্পায়ার ফুডস ও অ্যাগ্রো</b><span>মাছ, পোলট্রি, ডেইরি ও প্যাকেটজাত খাবার।</span></li>
-<li><b>এম্পায়ার লজিস্টিকস</b><span>কুরিয়ার, পণ্য পরিবহন ও গাড়ি ভাড়া।</span></li>
-<li><b>এম্পায়ার মার্ট</b><span>অনলাইন শপ, পরে খুচরা দোকান।</span></li>
+<li><b>এম্পায়ার ফ্যাশন</b><span>নিজস্ব ব্র্যান্ডের পোশাক ও ইউনিফর্ম।</span><span class="chips"><em>নিজস্ব ব্র্যান্ড</em><em>পোশাক</em><em>ইউনিফর্ম</em></span></li>
+<li><b>এম্পায়ার ফুডস ও অ্যাগ্রো</b><span>মাছ, পোলট্রি, ডেইরি ও প্যাকেটজাত খাবার।</span><span class="chips"><em>মাছ</em><em>পোলট্রি</em><em>ডেইরি</em><em>প্যাকেট খাবার</em></span></li>
+<li><b>এম্পায়ার লজিস্টিকস</b><span>কুরিয়ার, পণ্য পরিবহন ও গাড়ি ভাড়া।</span><span class="chips"><em>কুরিয়ার</em><em>পণ্য পরিবহন</em><em>গাড়ি ভাড়া</em></span></li>
+<li><b>এম্পায়ার মার্ট</b><span>অনলাইন শপ, পরে খুচরা দোকান।</span><span class="chips"><em>অনলাইন শপ</em><em>খুচরা দোকান</em></span></li>
 </ul>
 </section>
-<section>
-<h2>তৃতীয় ধাপ: বড় বিনিয়োগ</h2>
+<section id="s3">
+<h2>তৃতীয় ধাপ: এম্পায়ার মাল্টিমিডিয়া</h2>
+<p>শিক্ষা ও বিনোদনের চারটি বিভাগ। পরিবারের সবাই মিলে দেখার মতো ইতিবাচক কন্টেন্ট।</p>
+<ul>
+<li><b>এম্পায়ার ফিল্মস</b><span>চলচ্চিত্র ও শর্ট ফিল্ম নির্মাণ।</span><span class="chips"><em>ফিল্ম</em><em>শর্ট ফিল্ম</em></span></li>
+<li><b>এম্পায়ার নাট্য</b><span>পারিবারিক ও সামাজিক মূল্যবোধের নাটক।</span><span class="chips"><em>একক নাটক</em><em>ধারাবাহিক</em></span></li>
+<li><b>এম্পায়ার ডিজিটাল</b><span>ইউটিউব ও সোশ্যাল মিডিয়ার জন্য ভিডিও।</span><span class="chips"><em>ইউটিউব</em><em>সোশ্যাল মিডিয়া</em></span></li>
+<li><b>এম্পায়ার লার্নিং মিডিয়া</b><span>শিক্ষামূলক কন্টেন্ট ও ডকুমেন্টারি।</span><span class="chips"><em>শিক্ষামূলক কন্টেন্ট</em><em>ডকুমেন্টারি</em></span></li>
+</ul>
+</section>
+<section id="s4">
+<h2>চতুর্থ ধাপ: বড় বিনিয়োগ</h2>
 <p>ভিত্তি শক্ত হওয়ার পরের পরিকল্পনা।</p>
 <ul>
-<li><b>এম্পায়ার ডেভেলপমেন্ট</b><span>আবাসন ও বাণিজ্যিক ভবন নির্মাণ।</span></li>
-<li><b>এম্পায়ার হেলথকেয়ার</b><span>ডায়াগনস্টিক সেন্টার ও ফার্মেসি।</span></li>
-<li><b>এম্পায়ার এডুকেশন</b><span>কারিগরি ও পেশাগত ইনস্টিটিউট।</span></li>
-<li><b>এম্পায়ার এক্সপোর্ট-ইমপোর্ট</b><span>আন্তর্জাতিক বাজারে পণ্য আমদানি ও রপ্তানি।</span></li>
+<li><b>এম্পায়ার ডেভেলপমেন্ট</b><span>আবাসন ও বাণিজ্যিক ভবন নির্মাণ।</span><span class="chips"><em>আবাসন</em><em>বাণিজ্যিক ভবন</em></span></li>
+<li><b>এম্পায়ার হেলথকেয়ার</b><span>ডায়াগনস্টিক সেন্টার ও ফার্মেসি।</span><span class="chips"><em>ডায়াগনস্টিক</em><em>ফার্মেসি</em></span></li>
+<li><b>এম্পায়ার এডুকেশন</b><span>কারিগরি ও পেশাগত ইনস্টিটিউট।</span><span class="chips"><em>কারিগরি শিক্ষা</em><em>পেশাগত শিক্ষা</em></span></li>
+<li><b>এম্পায়ার এক্সপোর্ট-ইমপোর্ট</b><span>আন্তর্জাতিক বাজারে পণ্য আমদানি ও রপ্তানি।</span><span class="chips"><em>আমদানি</em><em>রপ্তানি</em><em>আন্তর্জাতিক বাজার</em></span></li>
 </ul>
 </section>
 <section id="contact">
